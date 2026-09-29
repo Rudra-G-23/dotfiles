@@ -1,16 +1,214 @@
-# Keep Codex from executing Git operations that can change repository state or remote state.
-prefix_rule(pattern=["git pull"], decision="forbidden")
-prefix_rule(pattern=["git push"], decision="forbidden")
-prefix_rule(pattern=["gh pr create"], decision="forbidden")
-prefix_rule(pattern=["git fetch"], decision="forbidden")
-prefix_rule(pattern=["git remote"], decision="forbidden")
-prefix_rule(pattern=["git reset --hard"], decision="forbidden")
-prefix_rule(pattern=["git clean"], decision="forbidden")
-prefix_rule(pattern=["git checkout --"], decision="forbidden")
-prefix_rule(pattern=["git restore"], decision="forbidden")
-prefix_rule(pattern=["git branch -D"], decision="forbidden")
-prefix_rule(pattern=["git branch --delete --force"], decision="forbidden")
-prefix_rule(pattern=["git rebase"], decision="forbidden")
+# ============================================================
+# Git safety rules
+# Prevent Codex from changing Git repository/remote state.
+# ============================================================
 
-# Existing project-specific permission.
-prefix_rule(pattern=[".venv/bin/pytest"], decision="allow")
+prefix_rule(
+    pattern=["git", "pull"],
+    decision="forbidden",
+    justification="Do not pull or modify the local repository from a remote.",
+)
+
+prefix_rule(
+    pattern=["git", "push"],
+    decision="forbidden",
+    justification="Do not push changes to any remote repository.",
+)
+
+prefix_rule(
+    pattern=["git", "fetch"],
+    decision="forbidden",
+    justification="Do not modify local remote-tracking refs.",
+)
+
+prefix_rule(
+    pattern=["git", "remote"],
+    decision="forbidden",
+    justification="Do not modify repository remotes.",
+)
+
+prefix_rule(
+    pattern=["git", "reset", "--hard"],
+    decision="forbidden",
+    justification="Hard reset can destroy local changes.",
+)
+
+prefix_rule(
+    pattern=["git", "clean"],
+    decision="forbidden",
+    justification="Git clean can permanently delete untracked files.",
+)
+
+prefix_rule(
+    pattern=["git", "restore"],
+    decision="forbidden",
+    justification="Do not discard or restore working-tree changes automatically.",
+)
+
+prefix_rule(
+    pattern=["git", "checkout", "--"],
+    decision="forbidden",
+    justification="Do not discard file changes using git checkout.",
+)
+
+prefix_rule(
+    pattern=["git", "rebase"],
+    decision="forbidden",
+    justification="Do not rewrite repository history.",
+)
+
+prefix_rule(
+    pattern=["git", "merge"],
+    decision="forbidden",
+    justification="Do not modify branch history automatically.",
+)
+
+prefix_rule(
+    pattern=["git", "cherry-pick"],
+    decision="forbidden",
+    justification="Do not modify branch history automatically.",
+)
+
+prefix_rule(
+    pattern=["git", "branch", "-D"],
+    decision="forbidden",
+    justification="Do not force-delete branches.",
+)
+
+prefix_rule(
+    pattern=["git", "branch", "--delete", "--force"],
+    decision="forbidden",
+    justification="Do not force-delete branches.",
+)
+
+# Prevent Codex from staging/committing without permission.
+prefix_rule(
+    pattern=["git", "add"],
+    decision="forbidden",
+    justification="Do not stage files automatically.",
+)
+
+prefix_rule(
+    pattern=["git", "commit"],
+    decision="forbidden",
+    justification="Do not create commits automatically.",
+)
+
+
+# ============================================================
+# GitHub CLI write/authentication protection
+# ============================================================
+
+prefix_rule(
+    pattern=["gh", "auth"],
+    decision="forbidden",
+    justification="Do not authenticate or modify GitHub CLI authentication.",
+)
+
+prefix_rule(
+    pattern=["gh", "pr", "create"],
+    decision="forbidden",
+    justification="Do not create pull requests.",
+)
+
+prefix_rule(
+    pattern=["gh", "pr", "merge"],
+    decision="forbidden",
+    justification="Do not merge pull requests.",
+)
+
+prefix_rule(
+    pattern=["gh", "pr", "close"],
+    decision="forbidden",
+    justification="Do not close pull requests.",
+)
+
+prefix_rule(
+    pattern=["gh", "issue", "create"],
+    decision="forbidden",
+    justification="Do not create GitHub issues.",
+)
+
+prefix_rule(
+    pattern=["gh", "issue", "edit"],
+    decision="forbidden",
+    justification="Do not modify GitHub issues.",
+)
+
+prefix_rule(
+    pattern=["gh", "issue", "close"],
+    decision="forbidden",
+    justification="Do not close GitHub issues.",
+)
+
+prefix_rule(
+    pattern=["gh", "repo", "create"],
+    decision="forbidden",
+    justification="Do not create repositories.",
+)
+
+prefix_rule(
+    pattern=["gh", "repo", "delete"],
+    decision="forbidden",
+    justification="Do not delete repositories.",
+)
+
+prefix_rule(
+    pattern=["gh", "release", "create"],
+    decision="forbidden",
+    justification="Do not create GitHub releases.",
+)
+
+prefix_rule(
+    pattern=["gh", "release", "delete"],
+    decision="forbidden",
+    justification="Do not delete GitHub releases.",
+)
+
+prefix_rule(
+    pattern=["gh", "secret"],
+    decision="forbidden",
+    justification="Do not read or modify GitHub secrets.",
+)
+
+prefix_rule(
+    pattern=["gh", "workflow", "run"],
+    decision="forbidden",
+    justification="Do not trigger GitHub Actions workflows.",
+)
+
+# gh api can perform arbitrary API writes, so safest to block it entirely.
+prefix_rule(
+    pattern=["gh", "api"],
+    decision="forbidden",
+    justification="Direct GitHub API access is disabled to prevent unintended writes.",
+)
+
+
+# ============================================================
+# Project-specific permissions
+# ============================================================
+
+prefix_rule(
+    pattern=[".venv/bin/pytest"],
+    decision="allow",
+    justification="Allow project tests to run.",
+)
+
+prefix_rule(
+    pattern=["uv", "run"],
+    decision="allow",
+    justification="Allow project runner.",
+)
+
+prefix_rule(
+    pattern=["git", "diff", "--check"],
+    decision="allow",
+    justification="Allow read-only diff checks.",
+)
+
+prefix_rule(
+    pattern=["./.venv/bin/trajweave", "placements", "generate", "--json"],
+    decision="allow",
+    justification="Allow project placement generation.",
+)

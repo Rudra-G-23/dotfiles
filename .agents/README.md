@@ -45,6 +45,8 @@ done
 test -f ~/.claude/skills/change-report/SKILL.md
 ```
 
-Command execution rules are tracked in `rules/default.rules` and installed as
-`~/.codex/rules/default.rules`. Risky Git operations, including `git pull`,
+Command execution rules use `.agents/rules/default.rules` as the single source of
+truth, symlinked as `~/.codex/rules/default.rules`. `claude/settings.json` is
+the template for Claude Code `permissions.deny`; keep its deny list covering the
+same git/gh operations. Risky Git operations, including `git pull`,
 are forbidden for Codex.

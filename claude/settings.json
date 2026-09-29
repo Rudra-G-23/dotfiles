@@ -5,9 +5,36 @@
         "pr": ""
     },
     "permissions": {
-        "ask": [
+        "deny": [
             "Bash(git push *)",
-            "Bash(gh pr create *)"
+            "Bash(git pull *)",
+            "Bash(git fetch *)",
+            "Bash(git remote *)",
+            "Bash(git reset --hard *)",
+            "Bash(git clean *)",
+            "Bash(git restore *)",
+            "Bash(git checkout -- *)",
+            "Bash(git rebase *)",
+            "Bash(git merge *)",
+            "Bash(git cherry-pick *)",
+            "Bash(git branch -D *)",
+            "Bash(git branch --delete --force *)",
+            "Bash(git add *)",
+            "Bash(git commit *)",
+            "Bash(gh auth *)",
+            "Bash(gh pr create *)",
+            "Bash(gh pr merge *)",
+            "Bash(gh pr close *)",
+            "Bash(gh issue create *)",
+            "Bash(gh issue edit *)",
+            "Bash(gh issue close *)",
+            "Bash(gh repo create *)",
+            "Bash(gh repo delete *)",
+            "Bash(gh release create *)",
+            "Bash(gh release delete *)",
+            "Bash(gh secret *)",
+            "Bash(gh workflow run *)",
+            "Bash(gh api *)"
         ]
     }
 }
