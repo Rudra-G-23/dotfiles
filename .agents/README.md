@@ -29,7 +29,6 @@ Currently maintained shared skills:
 
 - `change-report` - reports non-trivial code changes automatically
 - `grill-me` - structured rounds for stress-testing plans and decisions
-- `quick-ans` - concise answers with a brief explanation
 - `shared-skill-library` - maintains the Codex and Claude Code skill links
 
 All shared skills are available for automatic agent invocation. Keep
