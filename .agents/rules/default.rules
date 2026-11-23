@@ -212,3 +212,4 @@ prefix_rule(
     decision="allow",
     justification="Allow project placement generation.",
 )
+prefix_rule(pattern=["curl", "--max-time"], decision="allow")

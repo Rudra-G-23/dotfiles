@@ -1,0 +1,3 @@
+interface:
+  display_name: "Maintainer Review Handler"
+  short_description: "Turn maintainer feedback into precise changes, tests, and replies"

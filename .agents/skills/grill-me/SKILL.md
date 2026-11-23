@@ -1,41 +1,30 @@
 ---
 name: grill-me
-description: Relentlessly stress-test a plan, decision, or idea through structured rounds of questions, with compact checkpoint files for long conversations.
+description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Model the discussion as a design tree: each decision branches into the decisions that depend on it.
+Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-## Context checkpoints
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-For an interview with a stated goal or tags, create a compact Markdown checkpoint before the first question. Use the path the user specifies. If none is specified, follow the repository's documentation convention; when there is no convention, use `.grill-me/<goal-slug>.md`.
+Format a round like so:
 
-Keep the checkpoint as the durable source of truth, not a transcript. Give it:
+```
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-- a title, goal, tags, and status;
-- a short map of the planned decision sections, normally no more than 10 to 15 and fewer for a small decision;
-- settled decisions, their rationale, and dependencies;
-- unresolved questions grouped by section;
-- assumptions that still need confirmation; and
-- the exact next section and question numbers to resume.
+➡️ <your recommended answer>
 
-Update the checkpoint whenever a section is completed. Distill the discussion into decisions and constraints, then remove questions that are no longer relevant. Do not copy the whole conversation into it.
+---
 
-Treat a section as complete when its prerequisites and decisions are settled, or its remaining uncertainty is explicitly recorded. After writing that checkpoint, say that the section is complete and offer this handoff:
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-```text
-Checkpoint saved to <path>. This section is complete. You can run `/clear` to free this conversation's context, then resume with `$grill-me <path>`.
+➡️ <your recommended answer>
 ```
 
-Do not claim to clear the conversation yourself. On a resumed session, read the checkpoint first, confirm the goal and next section, and continue from the recorded question number. Do not recreate settled discussion unless the user asks to revisit it.
+Word each question so "yes" accepts your recommended answer.
 
-Work in rounds. The frontier is every decision whose prerequisites are settled. Ask the whole frontier in one round, number each question, and give your recommended answer. Then wait for the user's answers before continuing.
+Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Format each question as:
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
-```text
-**Q1 - <question title>**: <question body, including choices when useful>
-
-Recommendation: <your recommended answer>
-```
-
-Find factual answers from the environment yourself when tools can provide them; ask the user only for decisions. Recompute the frontier after each round. Do not act on the plan until the user confirms shared understanding. Finish when every branch has been visited and no decision remains silently assumed.
+The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.

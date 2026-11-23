@@ -1,0 +1,3 @@
+interface:
+  display_name: "Issue Simple Learner"
+  short_description: "Understand an issue, its cause, code path, and fix before coding."

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Safe Repo Bootstrap"
+  short_description: "Prepare a minimal, safe contribution workspace"

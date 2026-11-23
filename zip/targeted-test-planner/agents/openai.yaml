@@ -1,0 +1,3 @@
+interface:
+  display_name: "Targeted Test Planner"
+  short_description: "Find the smallest useful tests and classify failures."

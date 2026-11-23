@@ -1,3 +1,7 @@
 .DS_Store
 *.swp
 .claude/settings.local.json
+.agents/skills/synced/
+
+# TrajWeave opt-in marker
+.trajweave/
