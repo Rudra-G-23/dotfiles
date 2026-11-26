@@ -4,7 +4,7 @@ Current setup (09-07-2026):
 - Font: JetBrains Mono Nerd Font
 - Theme: Dark Modern
 
-Used in both VS Code (`vscode/settings.json`) and WezTerm (`wezterm/wezterm.lua`).
+Used in both VS Code (`../settings.json`) and WezTerm (`../../terminal-setup/wezterm/wezterm.lua`).
 
 ## Install
 

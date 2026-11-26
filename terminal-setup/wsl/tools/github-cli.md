@@ -1,4 +1,6 @@
-Yes — if by `gh` you mean the **GitHub CLI**, installing it is safe. `gh` itself does nothing until a command is executed. The important distinction is:
+# GitHub CLI on WSL
+
+Yes - if by `gh` you mean the **GitHub CLI**, installing it is safe. `gh` itself does nothing until a command is executed. The important distinction is:
 
 > **Installing `gh` is harmless. Giving a coding agent an authenticated `gh` with broad permissions can give that agent power over your GitHub account.**
 
@@ -135,8 +137,8 @@ So think about it like this:
 | `gh issue create` | No source change | **Write** |
 | `gh pr create` | No direct source change | **Write** |
 | `gh pr merge` | May later affect local on pull | **Write** |
-| `gh repo delete` | — | **Dangerous write** |
-| `gh secret set` | — | **Sensitive write** |
+| `gh repo delete` | - | **Dangerous write** |
+| `gh secret set` | - | **Sensitive write** |
 
 GitHub's fine-grained permissions explicitly separate read operations from write operations such as modifying repositories, secrets, workflows, etc. :chatgpt-content-reference{index="2"}
 

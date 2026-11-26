@@ -2,7 +2,9 @@ Your Go installation failed because you downloaded the Go website, not the Go in
 
 Also, your command removed `/usr/local/go` before checking whether the archive existed.
 
-### 1. Download Go correctly
+# Go
+
+## 1. Download Go correctly
 
 Run these commands in your WSL2 Ubuntu terminal:
 
@@ -16,14 +18,14 @@ Check that the file exists:
 ls -lh go1.22.2.linux-amd64.tar.gz
 ```
 
-### 2. Install Go
+## 2. Install Go
 
 ```
 sudo rm -rf /usr/local/go
 sudo tar -C /usr/local -xzf go1.22.2.linux-amd64.tar.gz
 ```
 
-### 3. Configure PATH for Zsh
+## 3. Configure PATH for Zsh
 
 Since you're using Zsh:
 
@@ -32,7 +34,7 @@ echo 'export PATH="/usr/local/go/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-### 4. Verify installation
+## 4. Verify installation
 
 ```
 go version
