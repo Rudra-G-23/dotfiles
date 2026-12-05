@@ -27,7 +27,6 @@ removed. Broken links to unavailable upstream skills were removed from
 
 Currently maintained shared skills:
 
-- `change-report` - reports non-trivial code changes automatically
 - `grill-me` - structured rounds for stress-testing plans and decisions
 - `shared-skill-library` - maintains the Codex and Claude Code skill links
 
@@ -39,9 +38,10 @@ If this repository moves, repair the three global links above. Verify them with:
 
 ```bash
 for skill in ~/.codex/skills/*; do
+  test "$(basename "$skill")" = .system && continue
   test -f "$skill/SKILL.md" || echo "broken: $skill"
 done
-test -f ~/.claude/skills/change-report/SKILL.md
+test -f ~/.claude/skills/grill-me/SKILL.md
 ```
 
 Command execution rules use `.agents/rules/default.rules` as the single source of
